@@ -18,6 +18,8 @@ jobs:
         with:
           filters: |
             swift:
+              - ".github/workflows/ci.yml"
+              - ".github/actions/mac-relay/**"
               - '**.swift'
               - '*.xcodeproj/**'
               - 'project.yml'
@@ -26,12 +28,12 @@ jobs:
   build-and-test:
     needs: changes
     if: needs.changes.outputs.swift == 'true'
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
 
       - name: Select Xcode
-        run: sudo xcode-select -s /Applications/Xcode_15.2.app/Contents/Developer
+        run: sudo xcode-select -s /Applications/Xcode_16.4.app/Contents/Developer
 
       - name: Show Xcode version
         run: xcodebuild -version
@@ -62,7 +64,7 @@ jobs:
     uses: open-cli-collective/mac-relay/.github/workflows/build.yml@a7b2aa268a019092782bf5559c5aa0e85e011e23
     with:
       task: lint
-      hosted: macos-14
+      hosted: macos-15
 
   lint-gate:
     name: lint
