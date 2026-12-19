@@ -2,7 +2,6 @@ import XCTest
 @testable import SwiftMarkdownCore
 
 final class LinkRendererTests: XCTestCase {
-    // swiftlint:disable:next force_unwrapping
     private static let testURL = URL(string: "https://example.com")!
 
     // MARK: - Link Attribute Tests
