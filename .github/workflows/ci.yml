@@ -56,15 +56,18 @@ jobs:
           path: TestResults.xcresult
           retention-days: 7
 
-  lint:
+  lint-macos:
     needs: changes
     if: needs.changes.outputs.swift == 'true'
-    runs-on: macos-14
+    uses: open-cli-collective/mac-relay/.github/workflows/build.yml@a7b2aa268a019092782bf5559c5aa0e85e011e23
+    with:
+      task: lint
+      hosted: macos-14
+
+  lint-gate:
+    name: lint
+    needs: lint-macos
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - name: Install SwiftLint
-        run: brew install swiftlint
-
-      - name: Lint
-        run: swiftlint lint --strict
+      - run: test "${{ needs.lint-macos.result }}" = success || test "${{ needs.lint-macos.result }}" = skipped
