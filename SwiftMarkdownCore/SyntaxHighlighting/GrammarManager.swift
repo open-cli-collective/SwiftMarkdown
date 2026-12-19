@@ -31,12 +31,10 @@ public actor GrammarManager {
     /// Shared instance for the application.
     public static let shared = GrammarManager()
 
-    // swiftlint:disable force_unwrapping
     /// Base URL for downloading grammars from GitHub releases.
     public static let defaultReleaseBaseURL = URL(
         string: "https://github.com/open-cli-collective/apple-tree-sitter-grammars/releases/latest/download"
     )!
-    // swiftlint:enable force_unwrapping
 
     /// Common grammars to preload at app startup for faster first render.
     public static let commonGrammars = [
